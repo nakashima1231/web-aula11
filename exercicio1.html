@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+
+    <script>
+        window.onload = inicio;
+
+    let num = 0;
+    let resultados = [0, 7, 14, 21, 28, 35, 42, 49, 56, 63];
+
+    function inicio() {
+        let botao = document.getElementById('btnResposta');
+        botao.addEventListener('click', VerificarConta);
+    }
+
+    function VerificarConta() {
+        let tabela = document.getElementById('tabela');
+        let input = document.getElementById('resposta');
+
+        let respostaUsuario = Number(input.value);
+        let resultadoCorreto = resultados[num];
+        let status;
+
+        conta.innerHTML = `${num} * 7`;
+
+        if (respostaUsuario === resultadoCorreto) {
+            status = `<span class="material-symbols-outlined">check</span>`;
+        } else {
+            status = `<span class="material-symbols-outlined">close</span>`;
+        }
+
+        tabela.innerHTML += `
+            <tr>
+                <td>${num} * 7</td>
+                <td>${status}</td>
+            </tr>
+        `;
+
+        if(num === 9) {
+            num = 0;
+        } else {
+            num += 1;
+        }
+    }
+
+
+
+
+    </script>
+</head>
+<body>
+    <p id="conta"></p>
+    <p>Resposta</p>
+    <input type="text" id="resposta">
+    <button type="button" id="btnResposta">Verificar</button>
+
+    <table id="tabela" border="1">
+        <tr>
+            <th>Conta</th>
+            <th>Resultado</th>
+        </tr>
+    </table>
+
+
+
+    
+</body>
+</html>
